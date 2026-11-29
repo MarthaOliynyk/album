@@ -1,0 +1,91 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #172033;
+  background: #f3f5f9;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; }
+
+.app {
+  width: min(1100px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(32, 48, 80, .08);
+  padding: 24px;
+}
+
+.auth-card { max-width: 420px; margin: 15vh auto 0; }
+
+.stack { display: grid; gap: 12px; }
+
+.topbar, .detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.album-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.album-form label { grid-column: 1 / -1; }
+
+input, button {
+  min-height: 42px;
+  border-radius: 9px;
+  font: inherit;
+}
+
+input { border: 1px solid #ccd3df; padding: 9px 12px; }
+
+button {
+  border: 0;
+  padding: 9px 16px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(.94); }
+button.secondary { background: #edf0f6; color: #2d3748; }
+button.danger { background: #dc2626; }
+
+.album-grid, .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.album-card {
+  border: 1px solid #e2e6ef;
+  border-radius: 12px;
+  padding: 18px;
+  background: white;
+  cursor: pointer;
+}
+
+.album-card-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+.photo-card { overflow: hidden; border-radius: 12px; background: #e9edf4; }
+.photo-card img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.photo-actions { display: flex; gap: 8px; padding: 10px; }
+
+.photo-form { display: flex; gap: 12px; margin: 18px 0; }
+.editor-controls { display: flex; gap: 8px; margin: 12px 0; }
+#editor { max-width: 100%; max-height: 420px; background: #e9edf4; }
+
+.error { min-height: 20px; color: #b91c1c; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+[hidden] { display: none !important; }

@@ -1,1 +1,74 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Albums</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section id="login-view" class="card auth-card">
+      <h1>Мої фотоальбоми</h1>
+      <form id="login-form" class="stack">
+        <label for="password">Пароль</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Увійти</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
 
+    <section id="app-view" hidden>
+      <header class="topbar">
+        <h1>Мої альбоми</h1>
+        <button id="logout-button" class="secondary" type="button">Вийти</button>
+      </header>
+
+      <form id="album-form" class="card album-form">
+        <label for="album-name">Назва альбома</label>
+        <input id="album-name" maxlength="80" required>
+        <button type="submit">Створити альбом</button>
+      </form>
+
+      <div id="albums" class="album-grid"></div>
+
+      <section id="album-detail" class="card" hidden>
+        <button id="back-button" class="secondary" type="button">Назад до альбомів</button>
+        <div class="detail-header">
+          <h2 id="detail-name"></h2>
+          <div class="album-card-actions">
+            <button id="rename-album-button" class="secondary" type="button">Змінити назву</button>
+            <button id="delete-album-button" class="danger" type="button">Видалити альбом</button>
+          </div>
+        </div>
+
+        <form id="photo-form" class="photo-form">
+          <input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <button type="submit">Додати фото</button>
+        </form>
+
+        <canvas id="editor" hidden></canvas>
+        <div id="editor-controls" class="editor-controls" hidden>
+          <button id="rotate-button" class="secondary" type="button">Повернути</button>
+          <button id="save-edit-button" type="button">Зберегти редагування</button>
+          <button id="cancel-edit-button" class="danger" type="button">Скасувати</button>
+        </div>
+
+        <div id="photos" class="photo-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog" class="stack">
+      <p id="confirm-message"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Скасувати</button>
+        <button id="confirm-action" value="confirm" class="danger">Видалити</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>
